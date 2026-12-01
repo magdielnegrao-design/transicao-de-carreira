@@ -473,7 +473,7 @@ const BONUS = [
   { img:"bonus4", curto:"Mapa Mental", nome:"Mapa Mental do Método", desc:"Os 7 blocos do livro, o Z.E.I.T., as 3 lentes do medo e o Protocolo R.E.I. numa única página, para revisar tudo em 2 minutos.", valor:27 }
 ];
 /* Sessão paga, oferecida só para quem leva o e-book. "de" precisa ser o preço real da sua sessão avulsa. Cole o link do checkout dela em "checkout" (vazio = abre o WhatsApp). */
-const SESSAO = { ativo:true, nome:"Sessão Individual de Leitura de Tabuleiro", duracao:"40 a 50 minutos", de:300, por:98, checkout:"" };
+const SESSAO = { ativo:true, nome:"Sessão Individual de Leitura de Tabuleiro", duracao:"40 a 50 minutos", de:300, por:197, checkout:"" };
 /* O que tem no e-book (tirado do sumário do livro) */
 const CONTEUDO = [
   ["O Bloqueio Z.E.I.T.: ", "a lógica por trás da sua paralisia, e qual é o seu perfil."],
@@ -956,7 +956,7 @@ function resultado(){
   <h2>O que dizem os clientes da <mark>minha mentoria</mark></h2>
   <p class="sub">Depoimentos reais de quem passou pelo meu acompanhamento individual. Toque no vídeo para assistir.</p>
   <div class="deps">
-    ${[["1","0:57"],["2","1:24"],["3","0:42"]].map(([n,t]) => `<div class="dep"><video controls playsinline preload="metadata" poster="${img("dep" + n)}" src="depoimentos/depoimento-${n}.mp4#t=0.1"></video><span class="dur">▶ ${t}</span></div>`).join("")}
+    ${[["1","0:57"],["2","1:24"],["3","0:42"]].map(([n,t]) => `<div class="dep"><video controls playsinline preload="metadata" poster="${img("dep" + n)}" src="/depoimentos/depoimento-${n}.mp4#t=0.1"></video><span class="dur">▶ ${t}</span></div>`).join("")}
   </div>
   <p class="deps-hint">Arraste para o lado para ver os outros →</p>
   <div class="divider"></div>
