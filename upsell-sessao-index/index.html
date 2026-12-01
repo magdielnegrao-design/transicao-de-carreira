@@ -46,8 +46,13 @@ ol li:before{content:counter(i);position:absolute;left:0;top:12px;width:30px;hei
 <div class="por"><small>R$</small> 197</div>
 <p class="small">Pagamento único · 40 a 50 minutos ao vivo, por vídeo · agendamento depois da compra</p>
 <div class="widget">
-<!-- COLE AQUI O CÓDIGO DO UPSELL DE 1 CLIQUE DA HOTMART (Ferramentas → Funil de Vendas) -->
-<div class="ph">Área do botão de compra em 1 clique da Hotmart.<br>Cole aqui o código gerado no Funil de Vendas.</div>
+<!-- HOTMART - Sales Funnel Widget -->
+<div id="hotmart-sales-funnel"></div>
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+</script>
+<!-- HOTMART - Sales Funnel Widget -->
 </div>
 <p class="small">Com 1 clique, a sessão é adicionada usando o mesmo pagamento da sua compra. Não precisa digitar os dados do cartão de novo.</p>
 </div>
