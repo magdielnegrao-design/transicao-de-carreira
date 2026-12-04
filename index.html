@@ -414,6 +414,14 @@ html.introbg .hero2 .conf{ margin-top:14px; }
 .capa2 .btn.no{ background:transparent; color:var(--ink); border:2px solid var(--ink); }
 .capa2 .btn.no:hover{ background:#EDE6D8; }
 .capa2 .conf{ font-size:13px; color:var(--soft); margin:14px 0 0; }
+.capa2 .tags3{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:4px 0 20px; }
+.capa2 .tags3 span{ background:#fff; border:1.5px solid var(--gold); color:var(--ink); border-radius:999px; padding:6px 10px; font-size:13px; font-weight:700; white-space:nowrap; }
+.capa2 .comecar{ width:100%; justify-content:center; font-size:20px; padding-block:18px; }
+.naotela .ic{ font-size:64px; line-height:1; margin:0 0 14px; }
+.naotela .box{ box-sizing:border-box; background:#E8F5EA; border:1.5px solid #3E9B5A; border-radius:16px; padding:14px 16px; margin:0 0 18px; width:100%; text-align:left; }
+.naotela h1{ margin-bottom:18px !important; } .naotela .box p{ text-align:center; margin:0; font-size:15.5px; line-height:1.45; color:#24412D; } .naotela .box b{ color:#2E7D46; }
+.naotela #naoSegue{ width:100%; justify-content:center; font-size:18px; padding-block:17px; }
+.naotela #naoVolta{ margin-top:10px; }
 html.introlight .topbar{ display:none; }
 .zeit{ background:var(--card); border:1.5px solid var(--card-line); border-radius:14px; padding:14px 16px; margin:0 0 22px; }
 .zeit h3{ margin:0 0 6px; }
@@ -485,7 +493,7 @@ const BONUS = [
   { img:"bonus4", curto:"Mapa Mental", nome:"Mapa Mental do Método", desc:"Os 7 blocos do livro, o Z.E.I.T., as 3 lentes do medo e o Protocolo R.E.I. numa única página, para revisar tudo em 2 minutos.", valor:27 }
 ];
 /* Sessão paga, oferecida só para quem leva o e-book. "de" precisa ser o preço real da sua sessão avulsa. Cole o link do checkout dela em "checkout" (vazio = abre o WhatsApp). */
-const SESSAO = { ativo:true, nome:"Sessão Individual de Leitura de Tabuleiro", duracao:"40 a 50 minutos", de:300, por:197, checkout:"" };
+const SESSAO = { ativo:false, nome:"Sessão Individual de Leitura de Tabuleiro", duracao:"40 a 50 minutos", de:300, por:197, checkout:"" };
 /* O que tem no e-book (tirado do sumário do livro) */
 const CONTEUDO = [
   ["O Bloqueio Z.E.I.T.: ", "a lógica por trás da sua paralisia, e qual é o seu perfil."],
@@ -706,10 +714,9 @@ function render(){
   if (q.tipo === "intro"){
     h = `<div class="capa2"><div class="ad2" role="img" aria-label="Antes: em dúvida. Depois: com rumo."><div class="p a"><span class="q q1">?</span><span class="q q2">?</span><span class="e">😟</span><b>ANTES</b><small>em dúvida</small></div><div class="seta">➜</div><div class="p d"><span class="up">↗</span><span class="e">😄</span><b>DEPOIS</b><small>com rumo</small></div></div>
       <p class="sel">Teste de carreira</p>
-      <h1>Você está <mark>disposto(a)</mark> a mudar de carreira?</h1>
-      <p class="sub4">Responda 10 perguntas rápidas e descubra o que está travando o seu próximo lance.</p>
-      <div class="yn"><button class="btn" id="next" type="button">Sim</button><button class="btn no" id="nao" type="button">Não</button></div>
-      <p class="conf">⏱ 59 segundos · 🔒 Confidencial · ✓ Gratuito</p></div>`;
+      <h1>Descubra o que está <mark>travando</mark> a sua nova carreira</h1>
+      <div class="tags3"><span>⏱ 59 segundos</span><span>✓ Gratuito</span><span>🔒 Confidencial</span></div>
+      <button class="btn comecar" id="next" type="button">Começar o teste${ARROW}</button></div>`;
   } else if (q.tipo === "opts" && q.pick){
     const EMO = perfil.sexo === "m" ? ["👨‍🎓","👨","👨‍💼","🧔","👴"] : ["👩‍🎓","👩","👩‍💼","👩‍🦱","👵"];
     const pic = (k) => `<span class="bst">${q.pick === "foto" ? AV[k === 0 ? "f" : "m"][1] : AV[perfil.sexo || "f"][k]}</span>`;
@@ -825,8 +832,21 @@ function bind(q){
     });
     $("again").addEventListener("click", () => { for (const k in ans) delete ans[k]; texto = ""; nome = ""; i = 0; render(); });
   } else if (q.tipo === "intro"){
-    next.addEventListener("click", () => { DISPOSTO = "Sim"; go(); });
-    $("nao").addEventListener("click", () => { DISPOSTO = "Não"; go(); });
+    next.addEventListener("click", () => { DISPOSTO = "Começou"; go(); });
+    if ($("nao")) $("nao").addEventListener("click", () => {
+      DISPOSTO = "Não";
+      try { if (window.fbq && !window.PREVIA) fbq("trackCustom", "Clicou_Nao"); } catch(e){}
+      $("screen").innerHTML = `<div class="fade"><div class="capa2 naotela"><div class="ic" aria-hidden="true">🤝</div>
+        <p class="sel">Tudo bem</p>
+        <h1>Você não precisa ter <mark>certeza</mark> agora.</h1>
+        <div class="box"><p>Este quiz vai te trazer <b>clareza</b> sobre a sua transição de carreira.</p></div>
+        <button class="btn" id="naoSegue" type="button">Quero entender o que me trava${ARROW}</button>
+        <button class="link" id="naoVolta" type="button">← Voltar</button>
+        <p class="conf">⏱ 59 segundos · 🔒 Confidencial · ✓ Gratuito</p></div></div>`;
+      window.scrollTo({ top:0 });
+      $("naoSegue").addEventListener("click", go);
+      $("naoVolta").addEventListener("click", () => { DISPOSTO = ""; render(); });
+    });
   } else if (next){
     next.addEventListener("click", go);
   }
@@ -999,7 +1019,7 @@ function resultado(){
     ${prova()}
   </div>
   ${SESSAO.ativo ? `<div class="sessao"><p class="kicker">Só para quem leva o e-book</p><img class="simg" src="${img("sessao")}" alt="Sessão individual ao vivo com Magdiel Negrão" loading="lazy"><h3>${esc(SESSAO.nome)}</h3><p>${esc(SESSAO.duracao)} ao vivo comigo para ler o seu perfil no Bloqueio Z.E.I.T. e encontrar a direção mais segura para o seu momento. Você sai com o seu Rei definido e o seu próximo lance.</p><div class="sp"><s>${dinC(SESSAO.de)}</s><b>${dinC(SESSAO.por)}</b></div><a class="btn no" href="${esc(sessLink)}" target="_blank" rel="noopener">Quero a sessão${ARROW}</a></div>` : ""}
-  ${!alto && !naoQuer ? `<div class="sec"><h3>Quer ir além?</h3><p>Pela sua nota, talvez você queira fazer essa mudança com alguém do lado. Na Sessão de Leitura de Tabuleiro, se fizer sentido para o seu momento, eu te apresento o <b>acompanhamento individual de 8 encontros</b> para fazer essa travessia comigo. Sem nenhuma obrigação.</p></div>` : ""}
+  ${SESSAO.ativo && !alto && !naoQuer ? `<div class="sec"><h3>Quer ir além?</h3><p>Pela sua nota, talvez você queira fazer essa mudança com alguém do lado. Na Sessão de Leitura de Tabuleiro, se fizer sentido para o seu momento, eu te apresento o <b>acompanhamento individual de 8 encontros</b> para fazer essa travessia comigo. Sem nenhuma obrigação.</p></div>` : ""}
   <a ${buyAttrs}>Quero fazer o meu próximo lance</a>
   ${prova()}
   <p class="contact">Dúvidas? Fale comigo no WhatsApp <b id="num">${WHATS_SHOW}</b><button class="copy" id="copyNum" type="button">Copiar número</button></p>
